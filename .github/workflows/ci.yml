@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: rivergate-operator
+      - uses: actions/checkout@v7
+        with:
+          repository: rivergate-dev/rivergate-sdk-go
+          path: rivergate-sdk-go
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: rivergate-operator/go.mod
+          cache: true
+          cache-dependency-path: rivergate-operator/go.sum
+      - run: go test ./...
+        working-directory: rivergate-operator
+      - run: go vet ./...
+        working-directory: rivergate-operator
+      - run: go build ./cmd/rivergate-operator
+        working-directory: rivergate-operator

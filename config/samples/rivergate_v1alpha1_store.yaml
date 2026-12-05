@@ -1,0 +1,7 @@
+apiVersion: rivergate.dev/v1alpha1
+kind: RivergateStore
+metadata:
+  name: rivergate
+  namespace: rivergate-sync
+spec:
+  clusterID: production-cluster

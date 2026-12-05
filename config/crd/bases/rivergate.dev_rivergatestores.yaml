@@ -1,0 +1,37 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: rivergatestores.rivergate.dev
+spec:
+  group: rivergate.dev
+  scope: Namespaced
+  names:
+    plural: rivergatestores
+    singular: rivergatestore
+    kind: RivergateStore
+    shortNames: [rgstore]
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          required: [spec]
+          properties:
+            apiVersion: { type: string }
+            kind: { type: string }
+            metadata: { type: object }
+            spec:
+              type: object
+              required: [clusterID]
+              properties:
+                clusterID:
+                  type: string
+                  minLength: 1
+                  maxLength: 128
+                  pattern: '^[A-Za-z0-9][A-Za-z0-9._-]*$'
+            status:
+              type: object
+      subresources:
+        status: {}
