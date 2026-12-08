@@ -1,0 +1,17 @@
+apiVersion: rivergate.dev/v1alpha1
+kind: RivergateCertificate
+metadata:
+  name: payments-api
+  namespace: rivergate-sync
+spec:
+  storeRef: rivergate
+  organization: org-id
+  project: payments
+  caID: 0123456789abcdef0123456789abcdef
+  commonName: api.payments.example.com
+  dnsNames:
+    - api.payments.example.com
+  purpose: server_auth
+  renewBefore: 30d
+  targetName: payments-api-tls
+  deletionPolicy: Retain

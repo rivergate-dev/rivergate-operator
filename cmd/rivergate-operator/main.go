@@ -63,6 +63,11 @@ func run() error {
 	if err := reconciler.SetupWithManager(manager); err != nil {
 		return errors.New("register RivergateSecret controller")
 	}
+	certificateReconciler := &controller.RivergateCertificateReconciler{Client: manager.GetClient(), APIReader: manager.GetAPIReader(),
+		HTTPClient: httpClient, TokenFile: tokenFile, ServerURL: serverURL}
+	if err := certificateReconciler.SetupWithManager(manager); err != nil {
+		return errors.New("register RivergateCertificate controller")
+	}
 	if err := manager.AddHealthzCheck("healthz", healthz.Ping); err != nil {
 		return errors.New("register liveness check")
 	}

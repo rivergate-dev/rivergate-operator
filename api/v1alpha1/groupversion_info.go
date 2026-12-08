@@ -9,7 +9,7 @@ import (
 var GroupVersion = schema.GroupVersion{Group: "rivergate.dev", Version: "v1alpha1"}
 
 var SchemeBuilder = runtime.NewSchemeBuilder(func(scheme *runtime.Scheme) error {
-	scheme.AddKnownTypes(GroupVersion, &RivergateStore{}, &RivergateStoreList{}, &RivergateSecret{}, &RivergateSecretList{})
+	scheme.AddKnownTypes(GroupVersion, &RivergateStore{}, &RivergateStoreList{}, &RivergateSecret{}, &RivergateSecretList{}, &RivergateCertificate{}, &RivergateCertificateList{})
 	metav1.AddToGroupVersion(scheme, GroupVersion)
 	return nil
 })

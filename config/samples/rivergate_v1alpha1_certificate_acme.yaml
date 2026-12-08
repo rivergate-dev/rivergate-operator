@@ -1,0 +1,18 @@
+apiVersion: rivergate.dev/v1alpha1
+kind: RivergateCertificate
+metadata:
+  name: public-payments-api
+  namespace: rivergate-sync
+spec:
+  storeRef: rivergate
+  organization: org-id
+  project: payments
+  acmeAccountID: 0123456789abcdef0123456789abcdef
+  dnsProviderID: fedcba9876543210fedcba9876543210
+  commonName: api.payments.example.com
+  dnsNames:
+    - api.payments.example.com
+  purpose: server_auth
+  renewBefore: 30d
+  targetName: payments-api-public-tls
+  deletionPolicy: Retain
